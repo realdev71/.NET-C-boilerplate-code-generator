@@ -832,6 +832,16 @@ namespace Soft.SourceGenerator.NgTable.Helpers
             return DTOClassProperties;
         }
 
+        public static List<SoftProperty> GetManyToOneRequiredProperties(string nameOfTheEntityClass, List<SoftClass> softEntityClasses)
+        {
+            return softEntityClasses
+                .SelectMany(x => x.Properties)
+                .Where(prop => prop.Type.PropTypeIsManyToOne() &&
+                               prop.Attributes.Any(x => x.Name == "ManyToOneRequired") &&
+                               prop.Type == nameOfTheEntityClass)
+                .ToList();
+        }
+
         /// <summary>
         /// Getting non generated partial mapper class.
         /// </summary>
