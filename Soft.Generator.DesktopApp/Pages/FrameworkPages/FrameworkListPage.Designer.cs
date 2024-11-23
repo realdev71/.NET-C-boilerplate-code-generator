@@ -50,7 +50,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(softDataGridView1);
-            Name = "FrameworkPage";
+            Name = "FrameworkListPage";
             Size = new Size(600, 200);
             ((System.ComponentModel.ISupportInitialize)frameworkBindingSource).EndInit();
             ResumeLayout(false);
