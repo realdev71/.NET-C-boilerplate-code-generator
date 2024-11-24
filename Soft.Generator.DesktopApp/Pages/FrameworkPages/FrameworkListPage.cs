@@ -41,10 +41,10 @@ namespace Soft.Generator.DesktopApp.Pages
             DataGridViewColumn detailsColumn = softDataGridView1.ColumnCollection["Details"];
             if (detailsColumn != null && e.ColumnIndex == detailsColumn.Index)
             {
-                long id = (long)softDataGridView1.RowCollection[e.RowIndex].Cells["Details"].Value;
+                int id = (int)softDataGridView1.RowCollection[e.RowIndex].Cells["Id"].Value;
 
                 FrameworkDetailsPage frameworkDetailsPage = _pageNavigator.NavigateToPage<FrameworkDetailsPage>(this);
-                frameworkDetailsPage.ObjectId = 
+                frameworkDetailsPage.Initialize(_frameworkController.GetFramework(id));
             }
         }
     }
