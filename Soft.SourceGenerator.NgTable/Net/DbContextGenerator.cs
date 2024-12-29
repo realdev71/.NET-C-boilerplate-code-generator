@@ -46,7 +46,7 @@ namespace Soft.SourceGenerators.Net
             if (classes.Count < 1)
                 return;
 
-            bool shouldGenerateDbContext = Helper.ShouldGenerateDbContext(nameof(DbContextGenerator), classes);
+            bool shouldGenerateDbContext = Helper.ShouldStartGenerator(nameof(DbContextGenerator), classes);
 
             if (shouldGenerateDbContext == false)
                 return;
@@ -71,7 +71,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Soft.Generator.Infrastructure;
 using System.Data;
-{{string.Join("\n", GetUsingsOfReferencedProjects(referencedProjectEntityClasses))}}
+{{string.Join("\n", Helper.GetEntityClassesUsings(referencedProjectEntityClasses))}}
 
 namespace {{basePartOfTheNamespace}}
 {
@@ -83,16 +83,6 @@ namespace {{basePartOfTheNamespace}}
 """;
 
             context.AddSource($"{projectName}ApplicationDbContext.generated", SourceText.From(result, Encoding.UTF8));
-        }
-
-        private static List<string> GetUsingsOfReferencedProjects(List<SoftClass> referencedProjectEntityClasses)
-        {
-            List<string> namespaces = referencedProjectEntityClasses
-                .Select(x => $"using {x.Namespace};")
-                .Distinct()
-                .ToList();
-
-            return namespaces;
         }
 
         private static List<string> GetDbSetDefinitionsOfReferencedProjects(List<SoftClass> referencedProjectEntityClasses)
