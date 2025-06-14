@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Spiderly.Shared.Helpers
 {
-    public class SpiderBaseController : ControllerBase
+    public class SpiderlyBaseController : ControllerBase
     {
 
     }
